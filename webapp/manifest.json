@@ -9,23 +9,19 @@
     },
     "title": "{{appTitle}}",
     "description": "{{appDescription}}",
-    "resources": "resources.json",
-    "sourceTemplate": {
-      "id": "@sap/generator-fiori:basic",
-      "version": "1.20.4",
-      "toolsId": "0741909f-614b-40cf-a052-17216117ca24"
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/ZCS_GET_WORKORDER_SRV/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0",
+          "localUri": "localService/metadata.xml"
+        }
+      }
     }
   },
   "sap.ui": {
     "technology": "UI5",
-    "icons": {
-      "icon": "",
-      "favIcon": "",
-      "phone": "",
-      "phone@2": "",
-      "tablet": "",
-      "tablet@2": ""
-    },
     "deviceTypes": {
       "desktop": true,
       "tablet": true,
@@ -38,12 +34,10 @@
       "minUI5Version": "1.145.0",
       "libs": {
         "sap.m": {},
-        "sap.ui.core": {}
+        "sap.ui.core": {},
+        "sap.viz": {},
+        "sap.f": {}
       }
-    },
-    "contentDensities": {
-      "compact": true,
-      "cozy": true
     },
     "models": {
       "i18n": {
@@ -51,14 +45,15 @@
         "settings": {
           "bundleName": "maintenanceanalytics.i18n.i18n"
         }
-      }
-    },
-    "resources": {
-      "css": [
-        {
-          "uri": "css/style.css"
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "useBatch": true,
+          "defaultBindingMode": "TwoWay"
         }
-      ]
+      }
     },
     "routing": {
       "config": {
@@ -76,15 +71,13 @@
         {
           "name": "RouteMain",
           "pattern": ":?query:",
-          "target": [
-            "TargetMain"
-          ]
+          "target": ["TargetMain"]
         }
       ],
       "targets": {
         "TargetMain": {
-          "id": "Main",
-          "name": "Main"
+          "viewName": "Main",
+          "id": "Main"
         }
       }
     },

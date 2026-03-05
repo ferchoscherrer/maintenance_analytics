@@ -1,6 +1,109 @@
 <mvc:View controllerName="maintenanceanalytics.controller.Main"
     xmlns:mvc="sap.ui.core.mvc"
-    xmlns="sap.m">
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:card="sap.f.cards"
+    xmlns:viz="sap.viz.ui5.controls"
+    xmlns:viz.data="sap.viz.ui5.data"
+    xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds">
     <Page id="page" title="{i18n>title}">
+        <content>
+            <VBox class="fondoAzulClaro" style="background-color: #5cbae6; padding: 20px; border-radius: 8px;">
+                <HBox wrap="Wrap" justifyContent="Center" alignItems="Start">
+                    
+                    <f:Card width="95%" height="440px" class="sapUiTinyMargin">
+                        <f:header>
+                            <card:Header title="Órdenes Planificadas" subtitle="Resumen Mensual" iconSrc="sap-icon://WorkforcePlan" statusText="Total: {mainModel>/PlannedTotal}"/>
+                        </f:header>
+                        <f:content>
+                            <viz:VizFrame id="idVizFramePlanned" vizType="bar" width="100%" height="100%">
+                                <viz:dataset>
+                                    <viz.data:FlattenedDataset data="{mainModel>/PlannedStats}">
+                                        <viz.data:dimensions><viz.data:DimensionDefinition name="Mes" value="{mainModel>Month}" /></viz.data:dimensions>
+                                        <viz.data:measures><viz.data:MeasureDefinition name="Órdenes" value="{mainModel>Count}" /></viz.data:measures>
+                                    </viz.data:FlattenedDataset>
+                                </viz:dataset>
+                                <viz:feeds>
+                                    <viz.feeds:FeedItem uid="valueAxis" type="Measure" values="Órdenes" />
+                                    <viz.feeds:FeedItem uid="categoryAxis" type="Dimension" values="Mes" />
+                                </viz:feeds>
+                            </viz:VizFrame>
+                        </f:content>
+                    </f:Card>
+
+                    <f:Card width="95%" height="440px" class="sapUiTinyMargin">
+                        <f:header>
+                            <card:Header title="Órdenes Ejecutadas" subtitle="Cumplimiento Mensual" iconSrc="sap-icon://Task" statusText="Total: {mainModel>/ExecutedTotal}"/>
+                        </f:header>
+                        <f:content>
+                            <viz:VizFrame id="idVizFrameExecuted" vizType="bar" width="100%" height="100%">
+                                <viz:dataset>
+                                    <viz.data:FlattenedDataset data="{mainModel>/ExecutedStats}">
+                                        <viz.data:dimensions><viz.data:DimensionDefinition name="Mes" value="{mainModel>Month}" /></viz.data:dimensions>
+                                        <viz.data:measures><viz.data:MeasureDefinition name="Órdenes" value="{mainModel>Count}" /></viz.data:measures>
+                                    </viz.data:FlattenedDataset>
+                                </viz:dataset>
+                                <viz:feeds>
+                                    <viz.feeds:FeedItem uid="valueAxis" type="Measure" values="Órdenes" />
+                                    <viz.feeds:FeedItem uid="categoryAxis" type="Dimension" values="Mes" />
+                                </viz:feeds>
+                            </viz:VizFrame>
+                        </f:content>
+                    </f:Card>
+
+                    <f:Card  semanticRole="ListItem" interactive="true" width="95%" height="440px" class="sapUiTinyMargin" press=".onOpenPendingDetails">
+                        <f:header>
+                            <card:Header title="Órdenes Pendientes" subtitle="Por Gestionar" iconSrc="sap-icon://pending" statusText="Total: {mainModel>/PendingTotal}"/>
+                        </f:header>
+                        <f:content>
+                            <viz:VizFrame id="idVizFramePending" vizType="bar" width="100%" height="100%">
+                                <viz:dataset>
+                                    <viz.data:FlattenedDataset data="{mainModel>/PendingStats}">
+                                        <viz.data:dimensions><viz.data:DimensionDefinition name="Mes" value="{mainModel>Month}" /></viz.data:dimensions>
+                                        <viz.data:measures><viz.data:MeasureDefinition name="Órdenes" value="{mainModel>Count}" /></viz.data:measures>
+                                    </viz.data:FlattenedDataset>
+                                </viz:dataset>
+                                <viz:feeds>
+                                    <viz.feeds:FeedItem uid="valueAxis" type="Measure" values="Órdenes" />
+                                    <viz.feeds:FeedItem uid="categoryAxis" type="Dimension" values="Mes" />
+                                </viz:feeds>
+                            </viz:VizFrame>
+                        </f:content>
+                    </f:Card>
+
+                </HBox>
+            </VBox>
+
+            <VBox class="sapUiSmallMargin" style="background: linear-gradient(to bottom, #ffffff, #f0f4f8); padding: 1.5rem; border-radius: 12px; border: 1px solid #dbeafe;">
+                <f:Card width="98%" height="500px">
+                    <f:header>
+                        <card:Header 
+                        title="{mainModel>/CurrentMonthName}" 
+                        subtitle="Día a Día" 
+                        iconSrc="sap-icon://line-chart" />
+                    </f:header>
+                    <f:content>
+                        <viz:VizFrame id="idVizFrameTrend" vizType="line" width="100%" height="100%">
+                            <viz:dataset>
+                                <viz.data:FlattenedDataset data="{mainModel>/TrendStats}">
+                                    <viz.data:dimensions>
+                                        <viz.data:DimensionDefinition name="Día" value="{mainModel>Day}" />
+                                    </viz.data:dimensions>
+                                    <viz.data:measures>
+                                        <viz.data:MeasureDefinition name="Planificadas" value="{mainModel>Planned}" />
+                                        <viz.data:MeasureDefinition name="Ejecutadas" value="{mainModel>Executed}" />
+                                    </viz.data:measures>
+                                </viz.data:FlattenedDataset>
+                            </viz:dataset>
+                            <viz:feeds>
+                                <viz.feeds:FeedItem uid="valueAxis" type="Measure" values="Planificadas,Ejecutadas" />
+                                <viz.feeds:FeedItem uid="categoryAxis" type="Dimension" values="Día" />
+                            </viz:feeds>
+                        </viz:VizFrame>
+                    </f:content>
+                </f:Card>
+            </VBox>
+        </content>
     </Page>
 </mvc:View>

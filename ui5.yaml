@@ -15,6 +15,9 @@ server:
             - /resources
             - /test-resources
           url: https://ui5.sap.com
+        backend:
+        - path: /sap
+          destination: onPremECC_QAS
     - name: fiori-tools-appreload
       afterMiddleware: compression
       configuration:
@@ -42,3 +45,11 @@ builder:
         debug: true
         transformModulesToUI5:
           overridesToOverride: true
+framework:
+  name: SAPUI5
+  version: 1.120.0 # O la versión que estés usando en tu ambiente
+  libraries:
+    - name: sap.m
+    - name: sap.ui.core
+    - name: sap.suite.ui.commons # Librería necesaria para el MicroChart
+    - name: sap.f

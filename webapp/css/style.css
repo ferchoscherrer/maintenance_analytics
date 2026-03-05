@@ -1,1 +1,39 @@
 /* Enter your custom styles here */
+
+.tileLayout {
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    border-radius: 0.5rem;
+}
+
+/* Permite que el Tile crezca según su contenido interno */
+.sapMGT {
+    height: auto !important;
+    min-height: 12rem;
+    padding-bottom: 1rem;
+}
+
+/* Ajusta el contenedor interno para que no corte las barras */
+.sapMGenericTileContent {
+    height: auto !important;
+}
+/* Espaciado para que el texto del mes no esté pegado a la barra */
+.sapUiSmallMarginBottom {
+    margin-bottom: 1rem !important;
+}
+
+/* Asegura que el card no sea ilegible en pantallas pequeñas */
+.sapFCard {
+    min-width: 300px !important; 
+    border: 1px solid #e5e5e5 !important;
+    box-shadow: none !important; /* Estilo más limpio y minimalista */
+}
+
+/* Espacio interno para que el gráfico no toque los bordes */
+.sapFCardContent {
+    padding: 0.5rem !important;
+}
+
+.fondoAzulClaro {
+    background-color: #e3f2fd !important;
+    padding: 1rem;
+}

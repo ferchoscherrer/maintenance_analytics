@@ -1,0 +1,32 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Dialog title="Detalle de Órdenes Pendientes" contentWidth="850px" resizable="true" draggable="true">
+        <content>
+            <Table id="idTablePendingDetails" items="{mainModel>/PendingDetails}" sticky="ColumnHeaders">
+                <columns>
+                    <Column><Text text="ID Orden" /></Column>
+                    <Column><Text text="Tipo" /></Column>
+                    <Column><Text text="Fecha Inicio" /></Column>
+                     <Column><Text text="Equipo" /></Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{mainModel>Orderid}" />
+                            <Text text="{mainModel>OrderType}" />
+                        <Text text="{
+                        path: 'mainModel>StartDate',
+                         formatter: '.formatter.formatDate'
+                        }" />
+                            <Text text="{mainModel>Equipment}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+        <beginButton>
+            <Button text="Cerrar" press=".onCloseDialog" />
+        </beginButton>
+    </Dialog>
+</core:FragmentDefinition>

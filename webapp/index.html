@@ -1,35 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Cumplimiento Servicio a cliente</title>
-    <style>
-        html, body, body > div, #container, #container-uiarea {
-            height: 100%;
-        }
-    </style>
-    <script
-        id="sap-ui-bootstrap"
-        src="resources/sap-ui-core.js"
-        data-sap-ui-theme="sap_horizon"
-        data-sap-ui-resource-roots='{
-            "maintenanceanalytics": "./"
-        }'
-        data-sap-ui-on-init="module:sap/ui/core/ComponentSupport"
-        data-sap-ui-compat-version="edge"
-        data-sap-ui-async="true"
-        data-sap-ui-frame-options="trusted"
-    ></script>
+    <meta charset="utf-8">
+    <title>Dashboard Mantenimiento</title>
+    <script id="sap-ui-bootstrap"
+    src="https://ui5.sap.com/resources/sap-ui-core.js" 
+    data-sap-ui-theme="sap_horizon"
+    data-sap-ui-resourceroots='{ "maintenanceanalytics": "./" }'
+    data-sap-ui-libs="sap.m, sap.ui.core, sap.ui.layout"
+    data-sap-ui-oninit="module:sap/ui/core/ComponentSupport"
+    data-sap-ui-async="true">
+</script>
 </head>
-<body class="sapUiBody sapUiSizeCompact" id="content">
-    <div
-        data-sap-ui-component
-        data-name="maintenanceanalytics"
-        data-id="container"
-        data-settings='{"id" : "maintenanceanalytics"}'
-        data-handle-validation="true"
-    ></div>
+<body class="sapUiBody" id="content">
+    <div data-sap-ui-component 
+        data-name="maintenanceanalytics" 
+        data-id="container" 
+        data-settings='{"id" : "maintenanceanalytics"}'></div>
 </body>
 </html>
