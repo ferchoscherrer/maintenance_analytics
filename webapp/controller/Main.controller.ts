@@ -51,6 +51,8 @@ export default class Main extends Controller {
         this._loadDashboardData();
     }
 
+    
+
     public onAfterRendering(): void {
     // Gráficas de barra (Cards pequeñas de 31%)
     this._formatVizFrame("idVizFramePlanned", "#5cbae6"); 
@@ -133,9 +135,13 @@ export default class Main extends Controller {
     const oStartDate = new Date(iCurrentYear, 0, 1);   // 1 de Enero
     const oEndDate = new Date(iCurrentYear, 11, 31);   // 31 de Diciembre
 
+    const sEmail = (sap as any).ushell?.Container?.getService("UserInfo")?.getUser()?.getEmail() 
+                   || "sapmelmex@melco.com.mx";
+
     // 3. Creamos el filtro usando el operador BT (Between)
     // Esto enviará un rango: StartDate ge oStartDate and StartDate le oEndDate
     const aFilters = [
+        new Filter("Userstatus", FilterOperator.EQ, sEmail),
         new Filter("StartDate", FilterOperator.BT, oStartDate),
         new Filter("FinishDate", FilterOperator.BT, oEndDate)
     ];
