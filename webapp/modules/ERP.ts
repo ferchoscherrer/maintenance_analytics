@@ -22,7 +22,7 @@ type MessageContainer = {
     messages: Array<string>
 }
 
-export default class ERP {
+export default class ERP { 
     
     static getDataERP(
         _sEntity: string, 

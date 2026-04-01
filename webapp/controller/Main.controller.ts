@@ -23,6 +23,10 @@ export default class Main extends Controller {
     public formatter = formatter;
 
     public onInit(): void {
+        const oViewModel = new JSONModel({
+        isBusy: false
+    });
+    this.getView()?.setModel(oViewModel, "viewModel");
         this.oMainModel = new JSONModel({
             PlannedStats: [],
             ExecutedStats: [],
@@ -44,6 +48,7 @@ export default class Main extends Controller {
 
         // 3. Lo guardamos en el modelo para que la vista lo lea
         this.oMainModel.setProperty("/CurrentMonthName", sMonthLabel);
+        this._loadDashboardData();
     }
 
     public onAfterRendering(): void {
@@ -101,36 +106,60 @@ export default class Main extends Controller {
 
 
     private async _loadDashboardData(): Promise<void> {
-        if (!this.oDataModel) {
-            MessageBox.error("Error: Modelo OData no disponible.");
-            return;
-        }
-
-        BusyIndicator.show(0);
-
-        // Filtro anual para 2026
-        const aFilters = [
-            new Filter("StartDate", FilterOperator.BT, new Date(2026, 1, 1)),
-            new Filter("FinishDate", FilterOperator.BT, new Date(2026, 12, 31))
-
-        ];
-
-        try {
-            const oResponse = await ERP.getDataERP("/WorkOrderHeaderSet", this.oDataModel, aFilters);
-            
-            if (oResponse.data?.results) {
-                console.log("Datos brutos de SAP (aResults):", oResponse.data.results);
-                this.oMainModel.setProperty("/RawResults", oResponse.data.results);
-                this._processResults(oResponse.data.results);
-            } else {
-                MessageBox.information("No se encontraron datos de mantenimiento.");
-            }
-        } catch (oError) {
-            MessageBox.error("Fallo en la conexión con el servicio de órdenes.");
-        } finally {
-            BusyIndicator.hide();
-        }
+    if (!this.oDataModel) {
+        MessageBox.error("Error: Modelo OData no disponible.");
+        return;
     }
+
+   const oView = this.getView();
+
+    // 2. Validación de seguridad: Si la vista no existe, detenemos la ejecución
+    if (!oView || !this.oDataModel) {
+        return; 
+    }
+
+    // 3. Ahora podemos usar oView con total seguridad
+    const oViewModel = oView.getModel("viewModel") as JSONModel;
+    
+    if (oViewModel) {
+        oViewModel.setProperty("/isBusy", true);
+    }
+
+    // 1. Obtenemos el año actual dinámicamente
+    const iCurrentYear = new Date().getFullYear();
+
+    // 2. Creamos los objetos de fecha correctos
+    // Recordatorio: JavaScript cuenta los meses de 0 a 11
+    const oStartDate = new Date(iCurrentYear, 0, 1);   // 1 de Enero
+    const oEndDate = new Date(iCurrentYear, 11, 31);   // 31 de Diciembre
+
+    // 3. Creamos el filtro usando el operador BT (Between)
+    // Esto enviará un rango: StartDate ge oStartDate and StartDate le oEndDate
+    const aFilters = [
+        new Filter("StartDate", FilterOperator.BT, oStartDate),
+        new Filter("FinishDate", FilterOperator.BT, oEndDate)
+    ];
+
+    try {
+        // Ejecutamos la consulta al ERP con los filtros ajustados
+        const oResponse = await ERP.getDataERP("/WorkOrderHeaderSet", this.oDataModel, aFilters);
+        
+        if (oResponse.data?.results) {
+            console.log("Datos brutos de SAP:", oResponse.data.results);
+            this.oMainModel.setProperty("/RawResults", oResponse.data.results);
+            this._processResults(oResponse.data.results);
+        } else {
+            MessageBox.information("No se encontraron datos de mantenimiento para el año " + iCurrentYear);
+        }
+    } catch (oError) {
+        MessageBox.error("Fallo en la conexión con el servicio de órdenes.");
+    } finally {
+        // 3. Apagamos el estado de carga para que las gráficas se muestren
+        if (oViewModel) {
+            oViewModel.setProperty("/isBusy", false);
+    }
+}
+}
 
         
        private _processResults(aResults: any[]): void {

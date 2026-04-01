@@ -18,7 +18,22 @@
           "localUri": "localService/metadata.xml"
         }
       }
+    },
+    "crossNavigation": {
+  "inbounds": {
+    "maintenance-display": {
+      "semanticObject": "maintenanceOrder",
+      "action": "display",
+      "title": "{{maintenance-display.flpTitle}}",
+      "icon": "sap-icon://survey",
+      "info": "{{maintenance-display.flpTitle}}",
+      "signature": {
+        "parameters": {},
+        "additionalParameters": "allowed"
+      }
     }
+  }
+}
   },
   "sap.ui": {
     "technology": "UI5",
@@ -71,7 +86,9 @@
         {
           "name": "RouteMain",
           "pattern": ":?query:",
-          "target": ["TargetMain"]
+          "target": [
+            "TargetMain"
+          ]
         }
       ],
       "targets": {
@@ -87,5 +104,9 @@
       "id": "App",
       "async": true
     }
+  },
+  "sap.cloud": {
+    "public": true,
+    "service": "maintenanceanalytics"
   }
 }
